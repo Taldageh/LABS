@@ -11,11 +11,12 @@
  // ------------------------------------------------------
  // Imports: módulos nativos do Node.js
  // ------------------------------------------------------
-import * as path from 'path';                           // manipulação de caminhos
-import { promises as fs } from 'fs';                    // acesso a arquivos (modo assíncrono)
-import * as readline from 'readline';                   // interface de perguntas no console
-import { stdin as input, stdout as output } from 'process'; // streams padrão
-
+// ...existing code...
+const path = require('path');
+const fs = require('fs').promises;
+const readline = require('readline');
+const { stdin: input, stdout: output } = require('process');
+// ...existing code...
 // ------------------------------------------------------
 // Tipos
 // ------------------------------------------------------
@@ -147,7 +148,7 @@ async function registrarSaida(placa: string): Promise<VeiculoSaida | null> {
   const idx: number = ativos.findIndex((v: VeiculoAtivo) => v.placa === placaU);
   if (idx === -1) return null;
 
-  const base: VeiculoAtivo = ativos[idx];
+  const base: VeiculoAtivo = ativos[idx]!;
   const saidaISO: string = new Date().toISOString();
 
   const ms: number = Date.parse(saidaISO) - Date.parse(base.entradaISO);
